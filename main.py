@@ -2682,8 +2682,23 @@ class Letter(Scene):
             show("letter")
         if self.shown and not self.finished:
             self.acc += dt
-            cps = max(30, len(LETTER) / 45)   # las cartas largas se escriben más rápido (~45 s)
-            n = max(self.typed, int((self.acc - 0.9) * cps))
+            # Ritmo de lectura tranquila (~17 letras/s) con pequeñas pausas en
+            # comas, puntos y saltos de párrafo, como si alguien lo fuera escribiendo
+            n = self.typed
+            if self.acc > 0.9:
+                while n < len(LETTER) and self.acc > 0.9:
+                    ch = LETTER[n]
+                    cost = 1 / 17
+                    if ch in ".!?":
+                        cost += 0.35
+                    elif ch == ",":
+                        cost += 0.15
+                    elif ch == "\n":
+                        cost += 0.3
+                    if self.acc - 0.9 < cost:
+                        break
+                    self.acc -= cost
+                    n += 1
             if n > self.typed or self.typed >= len(LETTER):
                 self.typed = min(len(LETTER), n)
                 el("letter-text").textContent = LETTER[:self.typed]
