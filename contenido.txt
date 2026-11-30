@@ -13,9 +13,9 @@ inicio: 2026-06-27
 # Para verla tú antes, añade ?ver al final del enlace. Ejemplo: abrir: 2026-12-27
 abrir:
 
-# Canción de Spotify: el código que va después de "track/" en el enlace de la canción
-# (Compartir → Copiar enlace). Déjalo vacío para no poner música.
-cancion: 5B4xLzV6cWqP8L8hjf43HK
+# Canción de YouTube: el código del vídeo (lo que va después de "youtu.be/" o de "v=").
+# Déjalo vacío para no poner música.
+cancion: Jp38YR-8e9c
 titulo_cancion: Yo Quiero Vivir · Manuel Carrasco
 
 # Capítulo II · Un recuerdo por cada mes (los planetas que se pulsan)
