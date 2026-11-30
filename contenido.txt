@@ -1,0 +1,42 @@
+# ============================================================
+#  CONTENIDO DE LA PÁGINA — cambia lo que quieras y guarda.
+#  Las líneas que empiezan por # no se tienen en cuenta.
+# ============================================================
+
+# Su nombre (sale en el sobre y en la carta)
+nombre: María
+
+# Día en que empezasteis (AAAA-MM-DD): se usa para el contador y las fechas de cada mes
+inicio: 2026-06-27
+
+# Opcional: la página no se abre hasta este día y enseña una cuenta atrás.
+# Para verla tú antes, añade ?ver al final del enlace. Ejemplo: abrir: 2026-12-27
+abrir:
+
+# Canción de YouTube: el código que va después de "v=" en el enlace del vídeo.
+# Déjalo vacío para no poner música.
+cancion: iquhBgM-Qv0
+titulo_cancion: Adore You · Harry Styles
+
+# Un recuerdo por cada mes (capítulo 2). Cámbialos por recuerdos vuestros.
+mes1: El mes de los nervios bonitos: cada mensaje tuyo me sacaba una sonrisa tonta.
+mes2: Me di cuenta de que mi parte favorita del día eras tú.
+mes3: Aprendí tus gestos, tus manías y tu forma de reír. La lista de cosas que me encantan de ti no para de crecer.
+mes4: Contigo hasta el plan más normal se convirtió en un plan perfecto.
+mes5: Ya no imagino mis días sin ti. Eres mi lugar seguro.
+mes6: Seis meses y te sigo eligiendo cada día. Lo mejor todavía está por llegar.
+
+# Firma de la carta
+firma: Con todo mi amor ❤️
+
+# La carta final: todo lo que escribas debajo de [carta]
+[carta]
+Hace seis meses empezó lo más bonito que me ha pasado.
+
+Gracias por cada risa, por cada abrazo y por cada momento en el que el mundo se hizo pequeño y solo estábamos tú y yo.
+
+Gracias por quererme como lo haces, por tu paciencia y por esa forma tan tuya de hacer que todo sea mejor.
+
+No sé todo lo que nos espera, pero sé que lo quiero vivir contigo.
+
+Feliz 6 meses, mi amor. Te quiero muchísimo.
