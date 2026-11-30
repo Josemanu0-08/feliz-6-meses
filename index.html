@@ -148,6 +148,10 @@
     #card.playing .eq i:nth-child(2) { animation-delay: .2s } #card.playing .eq i:nth-child(3) { animation-delay: .45s }
     @keyframes eq { 0%,100% { height: 3px } 50% { height: 12px } }
     #music { display: block; width: 200px; height: 113px; border: 0; border-radius: 10px; }
+    #music-box.file { display: flex; justify-content: center; }
+    #music-btn { width: 44px; height: 44px; border-radius: 50%; border: 1px solid rgba(255,140,190,.7); cursor: pointer;
+      background: radial-gradient(circle at 35% 30%, #ff8fbb, #c2185b); color: #fff; font: 700 14px Quicksand, sans-serif;
+      box-shadow: 0 0 14px rgba(255,80,150,.6); }
   </style>
 </head>
 <body>
@@ -228,6 +232,7 @@
         } catch (err) {}
       });
       fr().addEventListener('load', function () { send({ event: 'listening', id: 1, channel: 'widget' }); });
+      var audio = null;
       return {
         setup: function (id) {
           if (id && id !== cur) {
@@ -235,8 +240,23 @@
             fr().src = 'https://www.youtube.com/embed/' + id + '?enablejsapi=1&playsinline=1&rel=0&loop=1&playlist=' + id;
           }
         },
+        // Archivo de audio propio (mp3) subido junto a la página: sin YouTube y sin anuncios
+        useFile: function (src) {
+          var box = document.getElementById('music-box');
+          box.innerHTML = '';
+          box.className = 'file';
+          audio = new Audio(src);
+          audio.loop = true; audio.preload = 'auto';
+          var btn = document.createElement('button');
+          btn.id = 'music-btn'; btn.textContent = '▶';
+          btn.onclick = function () { if (audio.paused) audio.play(); else audio.pause(); };
+          audio.addEventListener('play', function () { started = true; btn.textContent = '❚❚'; document.getElementById('card').classList.add('playing'); });
+          audio.addEventListener('pause', function () { btn.textContent = '▶'; document.getElementById('card').classList.remove('playing'); });
+          box.appendChild(btn);
+        },
         play: function () {
           if (started) return;
+          if (audio) { var p = audio.play(); if (p && p.catch) p.catch(function () {}); return; }
           send({ event: 'listening', id: 1, channel: 'widget' });
           send({ event: 'command', func: 'playVideo', args: '' });
         },

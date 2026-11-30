@@ -202,7 +202,7 @@ H = 600
 DPR = 1
 MOBILE = False
 SAFE_B = 0
-HAS_MUSIC = bool(CFG.get("cancion", ""))
+HAS_MUSIC = bool(CFG.get("cancion", "") or CFG.get("audio", ""))
 PROXIES = []
 DT = [0.016]
 
@@ -2960,9 +2960,13 @@ music_tries = [0.0]
 
 def setup_music():
     vid = CFG.get("cancion", "")
-    if not vid:
+    audio = CFG.get("audio", "")
+    if not vid and not audio:
         return
-    window.__music.setup(vid)
+    if audio:
+        window.__music.useFile(audio)
+    else:
+        window.__music.setup(vid)
     el("now-title").textContent = CFG.get("titulo_cancion", "")
     el("card").style.display = "block"
     document.body.classList.add("music")

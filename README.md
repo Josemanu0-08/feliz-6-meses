@@ -29,6 +29,7 @@ Todo el texto está en **`contenido.txt`** (en GitHub: abre el archivo → lápi
 - `final`: la frase debajo de “Feliz 6 meses”
 - `[carta]`: todo lo que haya debajo es la carta
 - `cancion` / `titulo_cancion`: código del vídeo de YouTube, lo que va tras `youtu.be/` (vacío = sin música)
+- `audio`: opcional, nombre de un archivo de audio subido junto a la página (p. ej. `cancion.mp3`); si está, se usa en lugar de YouTube
 - `abrir`: opcional, la página enseña una cuenta atrás hasta ese día (para verla antes: añade `?ver` al enlace)
 
 Para revisar un capítulo concreto: añade `?cap=5` (del 0 al 9) al final del enlace.
