@@ -79,7 +79,7 @@ CFG = {
     "nombre": "María",
     "inicio": "2026-06-27",
     "abrir": "",
-    "cancion": "Jp38YR-8e9c",
+    "cancion": "6E0PpTgReDE",
     "titulo_cancion": "Yo Quiero Vivir · Manuel Carrasco",
     "firma": "Con todo mi amor ❤️",
     "secreto": "Eres mi persona favorita de todo el universo",

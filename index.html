@@ -210,14 +210,14 @@
   <div id="card">
     <div class="now"><span class="eq"><i></i><i></i><i></i></span>🎵 <b id="now-title"></b></div>
     <div id="music-box"><iframe id="music" title="Música"
-      src="https://www.youtube.com/embed/Jp38YR-8e9c?enablejsapi=1&playsinline=1&rel=0&loop=1&playlist=Jp38YR-8e9c"
+      src="https://www.youtube.com/embed/6E0PpTgReDE?enablejsapi=1&playsinline=1&rel=0&loop=1&playlist=6E0PpTgReDE"
       allow="autoplay; encrypted-media" allowfullscreen></iframe></div>
   </div>
 
   <script>
     // Reproductor de YouTube. Python llama a window.__music.setup(id) y window.__music.play().
     window.__music = (function () {
-      var started = false, cur = 'Jp38YR-8e9c';
+      var started = false, cur = '6E0PpTgReDE';
       function fr() { return document.getElementById('music'); }
       function send(o) { try { fr().contentWindow.postMessage(JSON.stringify(o), '*'); } catch (e) {} }
       window.addEventListener('message', function (e) {
