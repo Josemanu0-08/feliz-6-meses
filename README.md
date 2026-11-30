@@ -28,7 +28,7 @@ Todo el texto está en **`contenido.txt`** (en GitHub: abre el archivo → lápi
 - `palabras`: las palabras que forman el universo (separadas por comas)
 - `final`: la frase debajo de “Feliz 6 meses”
 - `[carta]`: todo lo que haya debajo es la carta
-- `cancion` / `titulo_cancion`: vídeo de YouTube (vacío = sin música)
+- `cancion` / `titulo_cancion`: código de la canción en Spotify, lo que va tras `track/` (vacío = sin música)
 - `abrir`: opcional, la página enseña una cuenta atrás hasta ese día (para verla antes: añade `?ver` al enlace)
 
 Para revisar un capítulo concreto: añade `?cap=5` (del 0 al 9) al final del enlace.

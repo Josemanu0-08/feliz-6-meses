@@ -135,7 +135,7 @@
     #lock p { margin: 0 0 10px; font: italic 600 1.2rem 'Cormorant Garamond', serif; color: #ffd9e8; }
     #lock-count { font: 700 clamp(1.3rem, 5vw, 2rem) Quicksand, sans-serif; color: #fff; text-shadow: 0 0 14px rgba(255,110,170,.7); }
 
-    /* Música: reproductor oficial de YouTube (visible) dentro de una tarjeta */
+    /* Música: reproductor de Spotify dentro de una tarjeta */
     #card { display: none; position: fixed; right: 12px; bottom: max(12px, env(safe-area-inset-bottom)); z-index: 7; padding: 8px 8px 9px;
       background: linear-gradient(160deg, rgba(70,18,62,.88), rgba(22,6,30,.92)); border: 1px solid rgba(255,140,190,.5);
       border-radius: 16px; box-shadow: 0 0 22px rgba(255,60,130,.4); }
@@ -147,7 +147,8 @@
     #card.playing .eq i { animation: eq .9s ease-in-out infinite; }
     #card.playing .eq i:nth-child(2) { animation-delay: .2s } #card.playing .eq i:nth-child(3) { animation-delay: .45s }
     @keyframes eq { 0%,100% { height: 3px } 50% { height: 12px } }
-    #music { display: block; width: 200px; height: 113px; border: 0; border-radius: 10px; }
+    #music-box { width: 250px; max-width: calc(100vw - 42px); height: 80px; border-radius: 12px; overflow: hidden; }
+    #music-box iframe { display: block; border: 0; }
   </style>
 </head>
 <body>
@@ -209,10 +210,37 @@
 
   <div id="card">
     <div class="now"><span class="eq"><i></i><i></i><i></i></span>🎵 <b id="now-title"></b></div>
-    <iframe id="music" title="Música"
-      src="https://www.youtube.com/embed/6E0PpTgReDE?enablejsapi=1&playsinline=1&rel=0&loop=1&playlist=6E0PpTgReDE"
-      allow="autoplay; encrypted-media" allowfullscreen></iframe>
+    <div id="music-box"><div id="music"></div></div>
   </div>
+
+  <script>
+    // Reproductor de Spotify (sin anuncios). Python llama a window.__music.setup(id) y window.__music.play().
+    window.__music = (function () {
+      var ctl = null, api = null, uri = null, want = false, started = false, last = 0;
+      function make() {
+        if (!api || !uri || ctl) return;
+        api.createController(document.getElementById('music'), { uri: uri, width: '100%', height: 80 }, function (c) {
+          ctl = c;
+          c.addListener('playback_update', function (e) {
+            var d = e.data || {};
+            if (!d.isPaused) started = true;
+            // Al terminar la canción vuelve a empezar
+            if (started && d.duration && d.position >= d.duration - 400 && Date.now() - last > 3000) {
+              last = Date.now(); c.seek(0); c.resume();
+            }
+          });
+          c.addListener('ready', function () { if (want && !started) c.play(); });
+        });
+      }
+      window.onSpotifyIframeApiReady = function (a) { api = a; make(); };
+      return {
+        setup: function (id) { uri = 'spotify:track:' + id; make(); },
+        play: function () { want = true; if (ctl && !started) ctl.play(); },
+        playing: function () { return started; }
+      };
+    })();
+  </script>
+  <script src="https://open.spotify.com/embed/iframe-api/v1" async></script>
 
   <script type="mpy" src="./main.py" config='{"files": {"./contenido.txt": ""}}'></script>
 </body>

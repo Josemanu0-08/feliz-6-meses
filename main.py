@@ -79,8 +79,8 @@ CFG = {
     "nombre": "María",
     "inicio": "2026-06-27",
     "abrir": "",
-    "cancion": "iquhBgM-Qv0",
-    "titulo_cancion": "Adore You · Harry Styles",
+    "cancion": "5B4xLzV6cWqP8L8hjf43HK",
+    "titulo_cancion": "Yo Quiero Vivir · Manuel Carrasco",
     "firma": "Con todo mi amor ❤️",
     "secreto": "Eres mi persona favorita de todo el universo",
     "final": "Te quiero en este universo y en todos los demás",
@@ -2962,9 +2962,7 @@ def setup_music():
     vid = CFG.get("cancion", "")
     if not vid:
         return
-    if vid != "6E0PpTgReDE":
-        el("music").src = ("https://www.youtube.com/embed/{0}?enablejsapi=1&playsinline=1&rel=0"
-                           "&loop=1&playlist={0}").format(vid)
+    window.__music.setup(vid)
     el("now-title").textContent = CFG.get("titulo_cancion", "")
     el("card").style.display = "block"
     document.body.classList.add("music")
@@ -2972,7 +2970,7 @@ def setup_music():
 
 def send_play():
     try:
-        el("music").contentWindow.postMessage('{"event":"command","func":"playVideo","args":""}', "*")
+        window.__music.play()
     except Exception:
         pass
 
