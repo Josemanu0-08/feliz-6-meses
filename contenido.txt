@@ -3,10 +3,10 @@
 #  Las líneas que empiezan por # no se tienen en cuenta.
 # ============================================================
 
-# Su nombre (sale en el sobre y en la carta)
+# Su nombre (sale en el sobre, en el puzle, en la carta y en el centro del universo)
 nombre: María
 
-# Día en que empezasteis (AAAA-MM-DD): se usa para el contador y las fechas de cada mes
+# Día en que empezasteis (AAAA-MM-DD): para el contador y las fechas de cada mes
 inicio: 2026-06-27
 
 # Opcional: la página no se abre hasta este día y enseña una cuenta atrás.
@@ -18,7 +18,7 @@ abrir:
 cancion: iquhBgM-Qv0
 titulo_cancion: Adore You · Harry Styles
 
-# Un recuerdo por cada mes (capítulo 2). Cámbialos por recuerdos vuestros.
+# Capítulo II · Un recuerdo por cada mes (cámbialos por recuerdos vuestros)
 mes1: El mes de los nervios bonitos: cada mensaje tuyo me sacaba una sonrisa tonta.
 mes2: Me di cuenta de que mi parte favorita del día eras tú.
 mes3: Aprendí tus gestos, tus manías y tu forma de reír. La lista de cosas que me encantan de ti no para de crecer.
@@ -26,10 +26,26 @@ mes4: Contigo hasta el plan más normal se convirtió en un plan perfecto.
 mes5: Ya no imagino mis días sin ti. Eres mi lugar seguro.
 mes6: Seis meses y te sigo eligiendo cada día. Lo mejor todavía está por llegar.
 
+# Capítulo III · Las promesas que guardan las estrellas fugaces
+promesa1: Prometo seguir haciéndote reír, incluso en los días grises.
+promesa2: Prometo cuidarte, escucharte y estar siempre de tu lado.
+promesa3: Prometo muchos más planes, viajes y aventuras contigo.
+promesa4: Prometo quererte bonito, sin prisa y sin pausa.
+promesa5: Prometo elegirte cada día, una y otra vez.
+
+# Capítulo VI · El secreto que hay que descubrir frotando (mejor una frase corta)
+secreto: Eres mi persona favorita de todo el universo
+
+# Final · Las palabras que son las estrellas de vuestro universo (separadas por comas)
+palabras: te quiero, mi vida, amor, siempre, contigo, mi cielo, preciosa, mi sol, mi luna, tú y yo, para siempre, mi lugar, mi paz, mi hogar, mi todo, cariño, te amo, abrazos, besos, sonrisas, mi suerte, infinito, nosotros, magia, ternura, bonita, corazón, destino, felicidad, mi calma, mi estrella, mi favorita, mi universo, mi alegría, mi amor, 6 meses, y más, eres tú
+
+# Final · La frase que sale debajo de "Feliz 6 meses"
+final: Te quiero en este universo y en todos los demás
+
 # Firma de la carta
 firma: Con todo mi amor ❤️
 
-# La carta final: todo lo que escribas debajo de [carta]
+# Capítulo VIII · La carta: todo lo que escribas debajo de [carta]
 [carta]
 Hace seis meses empezó lo más bonito que me ha pasado.
 
