@@ -20,7 +20,7 @@ titulo_cancion: Yo Quiero Vivir · Manuel Carrasco
 
 # Opcional: tu propio archivo de audio (sube el .mp3 a la misma carpeta y pon aquí su nombre,
 # por ejemplo: audio: cancion.mp3). Si hay audio, se usa en lugar de YouTube: sin anuncios.
-audio:
+audio: cancion.mp3
 
 # Capítulo II · Un recuerdo por cada mes (los planetas que se pulsan)
 mes1: Acabamos juntos siendo los dos que menos hablaban del grupo. La vida nos hizo esperar al momento exacto, porque lo nuestro no era para un rato.
