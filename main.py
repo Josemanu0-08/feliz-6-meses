@@ -174,8 +174,12 @@ def secs_until(ymd):
     """Segundos hasta las 00:00 locales de esa fecha (negativo si ya pasó).
     La resta se hace en JavaScript: los milisegundos desde 1970 no caben en los
     enteros pequeños que MicroPython recibe de JS."""
-    return int(window.eval("Math.floor((new Date({},{},{}).getTime() - Date.now()) / 1000)".format(
-        ymd[0], ymd[1] - 1, ymd[2])))
+    # Se compara con la hora del reloj (sin contar el cambio de hora de verano/invierno),
+    # para que el contador marque las mismas horas que el reloj del móvil.
+    return int(window.eval(
+        "(function(){{var n=new Date();"
+        "var now=Date.UTC(n.getFullYear(),n.getMonth(),n.getDate(),n.getHours(),n.getMinutes(),n.getSeconds());"
+        "return Math.floor((Date.UTC({},{},{}) - now) / 1000);}})()".format(ymd[0], ymd[1] - 1, ymd[2])))
 
 
 def month_after(ymd, n):
@@ -2682,13 +2686,13 @@ class Letter(Scene):
             show("letter")
         if self.shown and not self.finished:
             self.acc += dt
-            # Ritmo de lectura tranquila (~17 letras/s) con pequeñas pausas en
+            # Ritmo de lectura tranquila (~20 letras/s) con pequeñas pausas en
             # comas, puntos y saltos de párrafo, como si alguien lo fuera escribiendo
             n = self.typed
             if self.acc > 0.9:
                 while n < len(LETTER) and self.acc > 0.9:
                     ch = LETTER[n]
-                    cost = 1 / 17
+                    cost = 1 / 20
                     if ch in ".!?":
                         cost += 0.35
                     elif ch == ",":
