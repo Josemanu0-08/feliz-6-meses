@@ -27,8 +27,8 @@ mes1: Acabamos juntos siendo los dos que menos hablaban del grupo. La vida nos h
 mes2: El mes en el que me dijiste que te veías diciéndome el sí quiero en un lugar remoto de Italia. Desde entonces Italia es nuestra.
 mes3: Empezaste tu vida nueva en el piso y aprendimos a echarnos de menos entre semana, aunque nos hubiéramos visto esa misma tarde.
 mes4: El mes en el que aprendimos que, pase lo que pase, siempre nos vamos a elegir.
-mes5: Peli, Goiko y canciones hasta las tantas: un día redondo. Y mi promesa de ser yo el que cruce la habitación para buscarte.
-mes6: Nuestro primer invierno juntos: mantas, café, las Gilmore y tú quedándote dormida a mitad del capítulo.
+mes5: El mes en el que me di cuenta de que contigo hasta un día normal acaba siendo el mejor de la semana.
+mes6: Medio año juntos, y la sensación de que esto no ha hecho más que empezar. Nuestras primeras navidades: el mejor final para el mejor año de mi vida. Y seis meses después te sigo eligiendo cada día, y lo que nos queda.
 
 # Capítulo III · Las promesas que guardan las estrellas fugaces
 promesa1: Prometo ser yo el que vaya a buscarte después de cada discusión.
