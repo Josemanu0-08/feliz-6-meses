@@ -15,8 +15,8 @@ abrir:
 
 # Canción de YouTube: el código que va después de "v=" en el enlace del vídeo.
 # Déjalo vacío para no poner música.
-cancion: iquhBgM-Qv0
-titulo_cancion: Adore You · Harry Styles
+cancion: 6E0PpTgReDE
+titulo_cancion: Yo Quiero Vivir · Manuel Carrasco
 
 # Capítulo II · Un recuerdo por cada mes (los planetas que se pulsan)
 mes1: Acabamos juntos siendo los dos que menos hablaban del grupo. La vida nos hizo esperar al momento exacto, porque lo nuestro no era para un rato.

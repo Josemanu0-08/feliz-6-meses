@@ -2962,7 +2962,7 @@ def setup_music():
     vid = CFG.get("cancion", "")
     if not vid:
         return
-    if vid != "iquhBgM-Qv0":
+    if vid != "6E0PpTgReDE":
         el("music").src = ("https://www.youtube.com/embed/{0}?enablejsapi=1&playsinline=1&rel=0"
                            "&loop=1&playlist={0}").format(vid)
     el("now-title").textContent = CFG.get("titulo_cancion", "")
