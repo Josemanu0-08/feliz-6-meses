@@ -2682,7 +2682,8 @@ class Letter(Scene):
             show("letter")
         if self.shown and not self.finished:
             self.acc += dt
-            n = max(self.typed, int((self.acc - 0.9) * 30))
+            cps = max(30, len(LETTER) / 45)   # las cartas largas se escriben más rápido (~45 s)
+            n = max(self.typed, int((self.acc - 0.9) * cps))
             if n > self.typed or self.typed >= len(LETTER):
                 self.typed = min(len(LETTER), n)
                 el("letter-text").textContent = LETTER[:self.typed]

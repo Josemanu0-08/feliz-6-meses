@@ -18,41 +18,53 @@ abrir:
 cancion: iquhBgM-Qv0
 titulo_cancion: Adore You · Harry Styles
 
-# Capítulo II · Un recuerdo por cada mes (cámbialos por recuerdos vuestros)
-mes1: El mes de los nervios bonitos: cada mensaje tuyo me sacaba una sonrisa tonta.
-mes2: Me di cuenta de que mi parte favorita del día eras tú.
-mes3: Aprendí tus gestos, tus manías y tu forma de reír. La lista de cosas que me encantan de ti no para de crecer.
-mes4: Contigo hasta el plan más normal se convirtió en un plan perfecto.
-mes5: Ya no imagino mis días sin ti. Eres mi lugar seguro.
-mes6: Seis meses y te sigo eligiendo cada día. Lo mejor todavía está por llegar.
+# Capítulo II · Un recuerdo por cada mes (los planetas que se pulsan)
+mes1: Acabamos juntos siendo los dos que menos hablaban del grupo. La vida nos hizo esperar al momento exacto, porque lo nuestro no era para un rato.
+mes2: El mes en el que me dijiste que te veías diciéndome el sí quiero en un lugar remoto de Italia. Desde entonces Italia es nuestra.
+mes3: Empezaste tu vida nueva en el piso y aprendimos a echarnos de menos entre semana, aunque nos hubiéramos visto esa misma tarde.
+mes4: El mes en el que aprendimos que, pase lo que pase, siempre nos vamos a elegir.
+mes5: Peli, Goiko y canciones hasta las tantas: un día redondo. Y mi promesa de ser yo el que cruce la habitación para buscarte.
+mes6: Nuestro primer invierno juntos: mantas, café, las Gilmore y tú quedándote dormida a mitad del capítulo.
 
 # Capítulo III · Las promesas que guardan las estrellas fugaces
-promesa1: Prometo seguir haciéndote reír, incluso en los días grises.
-promesa2: Prometo cuidarte, escucharte y estar siempre de tu lado.
-promesa3: Prometo muchos más planes, viajes y aventuras contigo.
-promesa4: Prometo quererte bonito, sin prisa y sin pausa.
-promesa5: Prometo elegirte cada día, una y otra vez.
+promesa1: Prometo ser yo el que vaya a buscarte después de cada discusión.
+promesa2: Prometo cuidar siempre a tu niña interior.
+promesa3: Prometo llevarte algún día a Italia, de mi mano.
+promesa4: Prometo seguir escribiéndote un texto cada 27, aunque se me acaben los dedos para contarlos.
+promesa5: Prometo esforzarme cada día para ser el hombre del que te sientas orgullosa.
 
 # Capítulo VI · El secreto que hay que descubrir frotando (mejor una frase corta)
-secreto: Eres mi persona favorita de todo el universo
+secreto: Es contigo o con nadie
 
 # Final · Las palabras que son las estrellas de vuestro universo (separadas por comas)
-palabras: te quiero, mi vida, amor, siempre, contigo, mi cielo, preciosa, mi sol, mi luna, tú y yo, para siempre, mi lugar, mi paz, mi hogar, mi todo, cariño, te amo, abrazos, besos, sonrisas, mi suerte, infinito, nosotros, magia, ternura, bonita, corazón, destino, felicidad, mi calma, mi estrella, mi favorita, mi universo, mi alegría, mi amor, 6 meses, y más, eres tú
+palabras: te quiero, tesoro, mi princesa, niño de mis ojos, mi refugio, mi hogar, Italia, 27, contigo o con nadie, tropecientos meses, mi vida, siempre, mi compañera, tú y yo, para siempre, mi lugar, mi paz, mi todo, te amo, abrazos, besos, sonrisas, mi suerte, infinito, nosotros, las Gilmore, mantas y café, sí quiero, viejitos, mi niña, corazón, destino, felicidad, mi calma, mi estrella, mi universo, 6 meses, y más
 
 # Final · La frase que sale debajo de "Feliz 6 meses"
-final: Te quiero en este universo y en todos los demás
+final: Hoy un poquito más que el 27 pasado y muchísimo menos que el 27 que viene
 
 # Firma de la carta
-firma: Con todo mi amor ❤️
+firma: José Manuel ❤️
 
 # Capítulo VIII · La carta: todo lo que escribas debajo de [carta]
 [carta]
-Hace seis meses empezó lo más bonito que me ha pasado.
+felices seis meses, tesoro ❤️
 
-Gracias por cada risa, por cada abrazo y por cada momento en el que el mundo se hizo pequeño y solo estábamos tú y yo.
+medio año. lo he escrito y lo he borrado tres veces antes de seguir, porque todavía me suena rarísimo. medio año contigo. si me paro a contarlos son más de ciento ochenta días, y lo más bonito es que de casi todos ellos me acuerdo de algo tuyo.
 
-Gracias por quererme como lo haces, por tu paciencia y por esa forma tan tuya de hacer que todo sea mejor.
+ya sabes que no me gusta repetir siempre los mismos textos, así que se me ha ocurrido una cosa. me he puesto a pensar qué le diría al José Manuel del 27 de junio si pudiera mandarle un mensaje. a ese chico que no tenía ni idea de que la que menos le hablaba de todo el grupo iba a acabar siendo su persona favorita del mundo JAJAJAJAJAJAJAJJAJAJ
 
-No sé todo lo que nos espera, pero sé que lo quiero vivir contigo.
+lo primero que le diría es que no se ponga nervioso, que le vienen los seis mejores meses de su vida. que se va a reír hasta las tantas de la madrugada por tonterías que no tienen ni sentido, que va a descubrir lo que es echar de menos a alguien aunque la haya visto esa misma tarde, y que va a conocer a una niña que con un simple "te quiero" le apaga todo el ruido de la cabeza.
 
-Feliz 6 meses, mi amor. Te quiero muchísimo.
+también le avisaría de que no todo va a ser fácil. que va a haber días torcidos, discusiones por tonterías y algún mes que se le va a hacer cuesta arriba. pero le diría que no tenga miedo, porque de cada uno de esos días va a salir queriéndola más que el anterior, y porque la va a ver ser fuerte de una forma que le va a dejar sin palabras. y le diría algo que a mí me ha costado aprender: que cuando haya un problema no espere, que sea él el que vaya a buscarla, porque ella se merece que alguien cruce la habitación primero.
+
+le pediría que se fije mucho en los detalles, porque al final son los que se quedan. en cómo se ríe cuando algo le hace muchísima gracia, en lo bonita que se pone cuando habla de lo que le gusta, en cómo se queda dormida a mitad de un capítulo, en los días tontos que acaban siendo perfectos, como días de peli, goiko, leer en un parque, canciones hasta las tantas, etc... que guarde todo eso, porque un día va a querer acordarse de cada cosa.
+
+y sobre todo le diría que se prepare para hablar de cosas que nunca se había imaginado diciendo en voz alta: de italia, de una casa, de una niña con su pelo y su sonrisa, de hacerse viejitos. que no se asuste, que con ella todo eso no da miedo, da ganas.
+
+ahora que lo pienso, el chico de junio no se creería nada de esto. y yo, que lo estoy viviendo, sigo sin creérmelo del todo. estamos en nuestras primeras navidades, tesoro, terminando el primer año que hemos compartido, y no se me ocurre mejor manera de cerrarlo que contigo.
+
+nos queda la otra mitad para llegar al primer año, y después todas las que vengan. me dijiste que el 27 se había vuelto uno de tus números favoritos, y el mío también, porque cada vez que llega me recuerda la suerte tan grande que tengo.
+
+gracias por estos seis meses, por quererme tan bonito, por tenerme tanta paciencia y por elegirme incluso en los días en los que no te lo pongo fácil. eres mi refugio, mi compañera de todo y lo mejor que me ha pasado en la vida.
+
+te amo, tesoro, hoy con medio año más que aquel chico de junio y con toda una vida por delante para seguir sumándole. felices seis meses y gracias por haber hecho que este sea el mejor año del mundo.❤️❤️❤️
