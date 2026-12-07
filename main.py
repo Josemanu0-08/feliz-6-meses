@@ -93,6 +93,7 @@ MEMORIES = [
     "Ya no imagino mis días sin ti. Eres mi lugar seguro.",
     "Seis meses y te sigo eligiendo cada día. Lo mejor todavía está por llegar.",
 ]
+DAY1 = ["El día en el que dejamos de ser casualidad y empezamos a ser nosotros."]
 PROMISES = [
     "Prometo seguir haciéndote reír, incluso en los días grises.",
     "Prometo cuidarte, escucharte y estar siempre de tu lado.",
@@ -138,6 +139,9 @@ def load_config():
             i = int(k[3:]) - 1
             if 0 <= i < len(MEMORIES) and v:
                 MEMORIES[i] = v
+        elif k == "dia1":
+            if v:
+                DAY1[0] = v
         elif k.startswith("promesa") and k[7:].isdigit():
             i = int(k[7:]) - 1
             if 0 <= i < len(PROMISES) and v:
@@ -664,7 +668,7 @@ FLARE_GOLD = flare_sprite(GOLD)
 FLARE_BLUE = flare_sprite(BLUE)
 BOKEHS = [bokeh_sprite(PINK), bokeh_sprite(LILAC), bokeh_sprite(BLUE), bokeh_sprite(GOLD)]
 FW_GLOWS = [GLOW_PINK, GLOW_ROSE, GLOW_GOLD, GLOW_LILAC, GLOW_BLUE, GLOW_W]
-MONTH_GLOWS = [GLOW_PINK, GLOW_GOLD, GLOW_LILAC, GLOW_BLUE, GLOW_ROSE, GLOW_W]
+MONTH_GLOWS = [GLOW_W, GLOW_PINK, GLOW_GOLD, GLOW_LILAC, GLOW_BLUE, GLOW_ROSE, GLOW_W]
 HEARTS = [heart_sprite("#ffb0d0", "#ff3d7f"), heart_sprite("#ffd6e6", "#ff6fa5"),
           heart_sprite("#ff7b9b", "#c2185b"), heart_sprite("#ffffff", "#ffb3cf")]
 PETAL = petal_sprite()
@@ -672,7 +676,7 @@ random.seed(4)
 MOON = moon_sprite()
 RAYS = rays_sprite()
 NEB = nebula_texture()
-PLANET_COLORS = [(255, 120, 175), (255, 190, 100), (180, 130, 255), (110, 170, 255), (255, 90, 120), (240, 220, 255)]
+PLANET_COLORS = [(255, 236, 190), (255, 120, 175), (255, 190, 100), (180, 130, 255), (110, 170, 255), (255, 90, 120), (240, 220, 255)]
 PLANETS = [planet_sprite(c) for c in PLANET_COLORS]
 FLOWER_COLORS = [("#ffe3ee", "#ff4d8d", 6), ("#ffffff", "#ffa3c4", 8), ("#f5e6ff", "#a45cff", 5),
                  ("#fff4d6", "#ff9f1c", 7), ("#ffe0e3", "#e0203f", 6), ("#e6f3ff", "#5aa9ff", 5),
@@ -1431,13 +1435,17 @@ class Constellation(Scene):
 # ---------------------------------------------------------------------
 #  II · Nuestro tiempo
 # ---------------------------------------------------------------------
+def orb_label(i):
+    return "Día 1" if i == 0 else "Mes {}".format(i)
+
+
 class Together(Scene):
     chapter = 2
     title = "Nuestro tiempo"
     sub = "Cada segundo contigo cuenta"
 
     def enter(self):
-        self.opened = [False] * 6
+        self.opened = [False] * 7
         self.modal = False
         self.done = False
         self.shown_sec = -1
@@ -1449,7 +1457,7 @@ class Together(Scene):
 
     def on_ready(self):
         self.count_t = self.t
-        hint("Toca cada planeta para abrir el recuerdo de ese mes 🪐")
+        hint("Toca cada planeta para abrir su recuerdo 🪐")
 
     def layout(self):
         top = chapter_bottom() + 6
@@ -1461,8 +1469,8 @@ class Together(Scene):
 
     def orbs(self):
         out = []
-        for i in range(6):
-            a = TAU * i / 6 + self.t * 0.07 - math.pi / 2
+        for i in range(7):
+            a = TAU * i / 7 + self.t * 0.07 - math.pi / 2
             depth = (math.sin(a) + 1) / 2
             out.append((depth, i, self.cx + math.cos(a) * self.rx, self.cy + math.sin(a) * self.ry, 0.72 + 0.5 * depth))
         out.sort()
@@ -1484,9 +1492,10 @@ class Together(Scene):
         self.opened[i] = True
         burst(x, y, 34, [MONTH_GLOWS[i], GLOW_W, FLARE_W], (60, 240), (0.6, 1.4), (8, 20), 30)
         heart_burst(x, y, 10, (60, 200), (10, 20))
-        el("mem-title").textContent = "Mes {}".format(i + 1)
-        el("mem-date").textContent = date_text(month_after(START, i + 1)) if START else ""
-        el("mem-text").textContent = MEMORIES[i]
+        # El planeta 0 es el primer día; el resto, un recuerdo por mes
+        el("mem-title").textContent = orb_label(i)
+        el("mem-date").textContent = date_text(month_after(START, i)) if START else ""
+        el("mem-text").textContent = DAY1[0] if i == 0 else MEMORIES[i - 1]
         show("memory")
         self.modal = True
 
@@ -1494,7 +1503,7 @@ class Together(Scene):
         self.modal = False
         if all(self.opened) and not self.done:
             self.done = True
-            set_sub("Seis meses, seis recuerdos que guardo como un tesoro ✨")
+            set_sub("Un primer día y seis meses que guardo como un tesoro ✨")
             hint("")
             for i in range(8):
                 heart_burst(rnd(W * 0.2, W * 0.8), rnd(H * 0.3, H * 0.7), 6)
@@ -1552,7 +1561,7 @@ class Together(Scene):
         ctx.textAlign = "center"
         ctx.textBaseline = "middle"
         ctx.font = "700 {}px Quicksand, sans-serif".format(int(hs * 0.4))
-        ctx.fillText("{}/6".format(n), self.cx, self.cy + hs * 0.05)
+        ctx.fillText("{}/7".format(n), self.cx, self.cy + hs * 0.05)
         for (d, i, x, y, sc) in orbs:
             if d >= 0.5:
                 self.draw_orb(i, x, y, sc)
@@ -1585,7 +1594,7 @@ class Together(Scene):
         ctx.font = "700 {}px Quicksand, sans-serif".format(int(11 + 3 * sc))
         ctx.textAlign = "center"
         ctx.textBaseline = "top"
-        ctx.fillText("Mes {}".format(i + 1), x, y + s * 0.5 + 4)
+        ctx.fillText(orb_label(i), x, y + s * 0.5 + 4)
 
 
 # ---------------------------------------------------------------------

@@ -22,7 +22,8 @@ titulo_cancion: Yo Quiero Vivir · Manuel Carrasco
 # por ejemplo: audio: cancion.mp3). Si hay audio, se usa en lugar de YouTube: sin anuncios.
 audio: cancion.mp3
 
-# Capítulo II · Un recuerdo por cada mes (los planetas que se pulsan)
+# Capítulo II · Los planetas que se pulsan: el primer día y un recuerdo por cada mes
+dia1: Antes de ser nosotros ya éramos dos que no podían dejar de hablarse hasta las tantas. El 27 de junio solo le pusimos nombre: el día en el que dejamos de ser casualidad y empezamos a ser nosotros. Me pediste que guardara el te quiero para un momento especial. Desde entonces, todos lo son.
 mes1: Acabamos juntos siendo los dos que menos hablaban del grupo. La vida nos hizo esperar al momento exacto, porque lo nuestro no era para un rato.
 mes2: El mes en el que me dijiste que te veías diciéndome el sí quiero en un lugar remoto de Italia. Desde entonces Italia es nuestra.
 mes3: Empezaste tu vida nueva en el piso y aprendimos a echarnos de menos entre semana, aunque nos hubiéramos visto esa misma tarde.
