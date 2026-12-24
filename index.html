@@ -155,6 +155,290 @@
   </style>
 </head>
 <body>
+  <!-- ===== CONTRASEÑA (inicio) · para cambiarla, edita CLAVE y PISTA más abajo ===== -->
+  <style>
+    #gate { position: fixed; inset: 0; z-index: 50; overflow: hidden; background: #05031a; touch-action: manipulation; }
+    #gate.opening { background: transparent; pointer-events: none; }
+    #gate-ui { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; text-align: center;
+      padding: max(22px, env(safe-area-inset-top)) 16px max(20px, env(safe-area-inset-bottom)); }
+    #gate-head, #gate-pad, #gate-code, #gate-msg { transition: opacity .7s ease, transform .9s ease; }
+    #gate-head { animation: gateIn 1.2s ease both; }
+    #gate-head .k { font-size: .7rem; font-weight: 700; letter-spacing: .42em; text-transform: uppercase; color: var(--gold); text-shadow: 0 0 10px rgba(246,212,138,.45); }
+    #gate-head h1 { margin: .06em 0 0; font: 400 clamp(2.5rem, 10vw, 4.2rem)/1.08 'Great Vibes', cursive; color: #fff;
+      text-shadow: 0 0 20px rgba(255,90,160,.8), 0 0 54px rgba(255,90,160,.35); }
+    #gate-head p { margin: .2em 0 0; font: italic 600 clamp(1.05rem, 4vw, 1.32rem)/1.3 'Cormorant Garamond', serif; color: #ffd9e8; }
+    #gate-heart { position: relative; flex: 1; width: 100%; min-height: 120px; display: grid; place-items: center; }
+    #gate-code { display: flex; align-items: center; gap: 5px; font: 700 clamp(1.05rem, 4.6vw, 1.5rem)/1 Quicksand, sans-serif; color: #fff; }
+    #gate-code span { width: .95em; padding-bottom: 5px; border-bottom: 2px solid rgba(255,190,220,.35); min-height: 1.35em; color: rgba(255,205,228,.3); transition: border-color .3s; }
+    #gate-code span.on { color: #fff; border-color: #ff7ab0; animation: gatePop .4s cubic-bezier(.2,1.8,.4,1); text-shadow: 0 0 14px #ff7ab0; }
+    #gate-code i { color: var(--gold); font-style: normal; opacity: .8; }
+    #gate-msg { min-height: 1.5em; margin: 0 0 12px; font: italic 600 1.12rem/1.35 'Cormorant Garamond', serif; color: #ffd0e3; text-shadow: 0 2px 10px rgba(0,0,0,.7); }
+    #gate-pad { display: grid; grid-template-columns: repeat(3, auto); gap: clamp(9px, 1.8vh, 15px) clamp(18px, 6vw, 28px); }
+    #gate-pad button { position: relative; width: clamp(50px, 8.6vh, 68px); height: clamp(50px, 8.6vh, 68px); padding: 0; border-radius: 50%; cursor: pointer;
+      border: 1px solid rgba(255,190,220,.4); color: #fff; font: 600 1.45rem Quicksand, sans-serif; touch-action: manipulation;
+      background: radial-gradient(circle at 34% 28%, rgba(255,215,235,.38), rgba(190,60,140,.26) 45%, rgba(50,14,80,.5));
+      box-shadow: 0 0 18px rgba(255,90,160,.22), inset 0 0 14px rgba(255,170,210,.16);
+      transition: transform .18s, box-shadow .25s, border-color .25s; animation: gateKey .7s cubic-bezier(.2,1.5,.4,1) both; }
+    #gate-pad button:active { transform: scale(.88); }
+    #gate-pad button.hit { border-color: #ffd9ea; box-shadow: 0 0 34px rgba(255,110,175,.95), inset 0 0 20px rgba(255,200,225,.6); }
+    #gate-pad button:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
+    #gate-pad button.ghost { font-size: 1.2rem; color: #ffc4dc; }
+    @media (hover: hover) { #gate-pad button:hover { transform: translateY(-3px) scale(1.06); box-shadow: 0 0 28px rgba(255,110,175,.6), inset 0 0 16px rgba(255,190,220,.35); } }
+    #gate.no #gate-pad, #gate.no #gate-code { animation: gateShake .5s ease; }
+    #gate.yes #gate-pad { opacity: 0; transform: translateY(40px) scale(.9); pointer-events: none; }
+    #gate.yes #gate-code { opacity: 0; transform: scale(1.3); }
+    #gate.opening #gate-head, #gate.opening #gate-msg { opacity: 0; transform: translateY(-16px); }
+    @keyframes gateIn { from { opacity: 0; transform: translateY(-14px) } }
+    @keyframes gateKey { from { opacity: 0; transform: translateY(26px) scale(.5) } }
+    @keyframes gatePop { from { transform: scale(1.7) } }
+    @keyframes gateShake { 20%,60% { transform: translateX(-10px) } 40%,80% { transform: translateX(10px) } }
+    @media (max-height: 540px) and (min-width: 520px) {
+      #gate-ui { display: grid; grid-template: auto 1fr auto / 1fr auto; column-gap: 24px; padding-left: 30px; padding-right: 40px; }
+      #gate-head h1 { font-size: 2.1rem; }
+      #gate-heart { height: 100%; } #gate-msg { margin: 0; }
+      #gate-pad { grid-column: 2; grid-row: 1 / 4; align-self: center; }
+    }
+    @media (prefers-reduced-motion: reduce) { #gate * { animation-duration: .01s !important; animation-delay: 0s !important; } }
+  </style>
+  <div id="gate" role="dialog" aria-modal="true" aria-label="Contraseña">
+    <canvas id="gate-c"></canvas>
+    <div id="gate-ui">
+      <div id="gate-head"><div class="k">Solo para ti</div><h1>Nuestra clave secreta</h1><p id="gate-hint"></p></div>
+      <div id="gate-heart"><div id="gate-code" aria-hidden="true"></div></div>
+      <div id="gate-msg" role="status"></div>
+      <div id="gate-pad"></div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      var CLAVE = '270626';                       // 6 números: día, mes y año
+      var PISTA = 'El día en el que empezó todo';
+      var FALLOS = ['casi, tesoro… prueba otra vez', 'mmm, ese día todavía no éramos nosotros',
+                    'pista: fue un 27, al empezar el verano ☀️'];
+      var BIEN = 'sabía que te acordarías ❤️';
+
+      var $ = function (i) { return document.getElementById(i); };
+      var gate = $('gate'), cv = $('gate-c'), c = cv.getContext('2d'), N = CLAVE.length, TAU = Math.PI * 2;
+      var calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      var W, H, hx, hy, hs, stars = [], parts = [], fly = [], shoot = null;
+      var typed = '', lit = [], seg = [], busy = false, fails = 0, won = 0, open = 0, done = false;
+      var px = 0, py = 0, mx = 0, my = 0, last = 0, beatK = 0, others = [];
+      $('gate-hint').textContent = PISTA;
+
+      // La página de detrás no se dibuja hasta acertar: así el móvil va fluido
+      var rafWas = window.requestAnimationFrame, raf = rafWas.bind(window), held = [];
+      window.requestAnimationFrame = function (f) { held.push(f); return 0; };
+      function wake() { window.requestAnimationFrame = rafWas; held.splice(0).forEach(function (f) { raf(f); }); }
+
+      // Mientras no se acierte, el teclado tampoco puede llegar a lo que hay detrás
+      document.addEventListener('DOMContentLoaded', function () {
+        if (done) return;
+        others = [].filter.call(document.body.children, function (e) { return e !== gate && !/SCRIPT|STYLE/.test(e.tagName); });
+        others.forEach(function (e) { e.inert = true; });
+      });
+
+      var slots = [];
+      for (var i = 0; i < N; i++) {
+        if (i && i % 2 === 0) { var dot = document.createElement('i'); dot.textContent = '·'; $('gate-code').appendChild(dot); }
+        slots.push($('gate-code').appendChild(document.createElement('span')));
+        lit.push(0); seg.push(0);
+      }
+      var keys = {};
+      ['1', '2', '3', '4', '5', '6', '7', '8', '9', '♥', '0', '⌫'].forEach(function (k, i) {
+        var b = document.createElement('button');
+        b.type = 'button'; b.textContent = k; b.style.animationDelay = (0.35 + i * 0.05) + 's';
+        if (k === '♥' || k === '⌫') b.className = 'ghost';
+        if (k === '⌫') b.setAttribute('aria-label', 'Borrar');
+        if (k === '♥') b.setAttribute('aria-label', 'Lanzar corazones');
+        b.onclick = function () { press(k); };
+        keys[k] = $('gate-pad').appendChild(b);
+      });
+
+      function sprite(col, heart) {
+        var s = document.createElement('canvas'), g = s.getContext('2d'); s.width = s.height = 64;
+        if (heart) {
+          g.translate(32, 30); g.scale(1.6, 1.6); g.shadowColor = col; g.shadowBlur = 10; g.fillStyle = col; heartPath(g, 0, 0, 1); g.fill();
+        } else {
+          var r = g.createRadialGradient(32, 32, 0, 32, 32, 32);
+          r.addColorStop(0, '#fff'); r.addColorStop(.18, col); r.addColorStop(1, 'rgba(0,0,0,0)');
+          g.fillStyle = r; g.fillRect(0, 0, 64, 64);
+        }
+        return s;
+      }
+      function hp(t) {
+        var s = Math.sin(t);
+        return [16 * s * s * s, -(13 * Math.cos(t) - 5 * Math.cos(2 * t) - 2 * Math.cos(3 * t) - Math.cos(4 * t))];
+      }
+      function heartPath(g, x, y, s) {
+        g.beginPath();
+        for (var i = 0; i <= 80; i++) { var p = hp(i / 80 * TAU); g.lineTo(x + p[0] * s, y + p[1] * s); }
+        g.closePath();
+      }
+      var PINK = sprite('#ff7ab0'), GOLD = sprite('#f6d48a'), WHITE = sprite('#ffe6f2'), HEART = sprite('#ff5c9a', true);
+      function rnd(a, b) { return a + Math.random() * (b - a); }
+      function node(i) { var p = hp(i / N * TAU), s = hs * (1 + beatK); return [hx + p[0] * s, hy + p[1] * s]; }
+      function add(x, y, v, size, spr, life, grav) {
+        if (parts.length > 420) return;
+        var a = rnd(0, TAU), q = rnd(v * .2, v);
+        parts.push({ x: x, y: y, vx: Math.cos(a) * q, vy: Math.sin(a) * q, s: size, spr: spr, l: life, m: life, g: grav || 0 });
+      }
+      function burst(x, y, n, v, spr, grav) { for (var i = 0; i < (calm ? n / 4 : n); i++) add(x, y, v, rnd(6, 18), spr || [PINK, GOLD, WHITE][i % 3], rnd(.5, 1.3), grav); }
+
+      function layout() {
+        var d = Math.min(2, window.devicePixelRatio || 1);
+        W = window.innerWidth; H = window.innerHeight;
+        cv.width = W * d; cv.height = H * d; cv.style.width = W + 'px'; cv.style.height = H + 'px';
+        c.setTransform(d, 0, 0, d, 0, 0);
+        var r = $('gate-heart').getBoundingClientRect();
+        hs = Math.min(r.width / 38, r.height / 36, 11);
+        hx = r.left + r.width / 2; hy = r.top + r.height / 2 - hs * 2.2;
+        $('gate-code').style.transform = 'translateY(' + (-hs * 3.2) + 'px)';
+        stars = [];
+        for (var i = 0; i < Math.min(230, W * H / 3800); i++) stars.push([rnd(-30, W + 30), rnd(-30, H + 30), rnd(1.5, 6), rnd(0, TAU), rnd(.2, 1)]);
+      }
+
+      // Cada número suena como una nota suave
+      var ac = null;
+      function note(f, when, vol) {
+        try {
+          ac = ac || new (window.AudioContext || window.webkitAudioContext)();
+          if (ac.state === 'suspended') ac.resume();
+          var t = ac.currentTime + (when || 0), o = ac.createOscillator(), g = ac.createGain();
+          o.type = 'sine'; o.frequency.value = f;
+          g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(vol || .09, t + .02); g.gain.exponentialRampToValueAtTime(0.0001, t + 1.1);
+          o.connect(g); g.connect(ac.destination); o.start(t); o.stop(t + 1.2);
+        } catch (e) {}
+      }
+      var SCALE = [523.25, 587.33, 659.25, 783.99, 880, 1046.5];
+
+      function paint() { slots.forEach(function (s, i) { s.textContent = typed[i] || 'DDMMAA'[i] || ''; s.className = typed[i] ? 'on' : ''; }); }
+      function press(k) {
+        if (busy) return;
+        var b = keys[k], r = b.getBoundingClientRect(), x = r.left + r.width / 2, y = r.top + r.height / 2;
+        b.classList.add('hit'); setTimeout(function () { b.classList.remove('hit'); }, 260);
+        if (k === '♥') { burst(x, y, 16, 260, HEART, -60); note(659.25, 0, .05); return; }
+        if (k === '⌫') {
+          if (!typed) return;
+          var j = typed.length - 1, n = node(j);
+          typed = typed.slice(0, -1); fly = fly.filter(function (f) { return f.i !== j; });
+          lit[j] = 0; burst(n[0], n[1], 10, 90, PINK, 120); paint(); return;
+        }
+        var i = typed.length;
+        typed += k; $('gate-msg').textContent = ''; paint();
+        fly.push({ x: x, y: y, i: i, t: 0 }); burst(x, y, 9, 130);
+        note(SCALE[i % 6]); if (navigator.vibrate) navigator.vibrate(12);
+        if (typed.length === N) { busy = true; setTimeout(check, 850); }
+      }
+      function check() {
+        if (fly.length) { setTimeout(check, 120); return; }   // espera a que llegue la última estrella
+        if (typed === CLAVE) {
+          won = .001; wake(); gate.classList.add('yes'); $('gate-msg').textContent = BIEN;
+          SCALE.forEach(function (f, i) { note(f, i * .09, .07); });
+          for (var i = 0; i < 40; i++) { var p = hp(i / 40 * TAU); burst(hx + p[0] * hs, hy + p[1] * hs, 3, 150); }
+          return;
+        }
+        for (var j = 0; j < N; j++) { var n = node(j); burst(n[0], n[1], 12, 130, j % 2 ? PINK : GOLD, 320); lit[j] = 0; }
+        typed = ''; $('gate-msg').textContent = FALLOS[Math.min(fails++, FALLOS.length - 1)];
+        gate.classList.add('no'); note(220, 0, .06); if (navigator.vibrate) navigator.vibrate([40, 50, 40]);
+        setTimeout(function () { gate.classList.remove('no'); paint(); busy = false; }, 520);
+      }
+      function onKey(e) {
+        if (e.ctrlKey || e.metaKey || e.altKey) return;
+        if (/^[0-9]$/.test(e.key)) press(e.key); else if (e.key === 'Backspace') { e.preventDefault(); press('⌫'); }
+      }
+      function finish() {
+        done = true; window.removeEventListener('keydown', onKey); window.removeEventListener('resize', layout);
+        gate.remove();
+      }
+
+      function spr(s, x, y, z, a) { if (a <= 0) return; c.globalAlpha = Math.min(1, a); c.drawImage(s, x - z / 2, y - z / 2, z, z); }
+      function arc(from, k) {
+        if (k <= 0) return;
+        c.beginPath();
+        for (var i = 0; i <= 16; i++) { var p = hp((from + i / 16 * k) / N * TAU), s = hs * (1 + beatK); c.lineTo(hx + p[0] * s, hy + p[1] * s); }
+        c.stroke();
+      }
+      function draw(ts) {
+        if (done) return;
+        raf(draw);
+        var t = ts / 1000, dt = Math.min(.2, Math.max(0, t - last)), i; last = t;
+        px += (mx - px) * dt * 3; py += (my - py) * dt * 3;
+        beatK = (won ? .07 : .018) * Math.pow(Math.abs(Math.sin(t * (won ? 4.6 : 1.7))), 6);
+        c.globalCompositeOperation = 'source-over'; c.globalAlpha = 1;
+        var g = c.createRadialGradient(W / 2, H * .42, 0, W / 2, H * .42, Math.max(W, H) * .75);
+        g.addColorStop(0, '#2f0f4d'); g.addColorStop(.5, '#0f0629'); g.addColorStop(1, '#05031a');
+        c.fillStyle = g; c.fillRect(0, 0, W, H);
+        c.globalCompositeOperation = 'lighter';
+        spr(PINK, W * .15 + px * 40, H * .25, W * .9 + 200, .07); spr(GOLD, W * .9 + px * 60, H * .75, W * .7 + 200, .035);
+        stars.forEach(function (s) { spr(WHITE, s[0] + px * 36 * s[4], s[1] + py * 36 * s[4], s[2] * 1.7, .35 + .45 * Math.sin(t * (1 + s[4]) + s[3])); });
+        if (!shoot && !calm && Math.random() < dt * .3) shoot = { x: rnd(0, W * .8), y: rnd(0, H * .35), l: 0 };
+        if (shoot) {
+          shoot.l += dt * 1.3;
+          for (i = 0; i < 14; i++) spr(WHITE, shoot.x + shoot.l * 330 - i * 7, shoot.y + shoot.l * 150 - i * 3.2, 9 - i * .5, (1 - shoot.l) * (1 - i / 14));
+          if (shoot.l >= 1) shoot = null;
+        }
+
+        // El corazón de estrellas: cada número enciende una y las va uniendo
+        var on = lit.filter(function (v) { return v; }).length;
+        spr(PINK, hx, hy, hs * 62 * (1 + beatK * 3), .1 + on * .035 + (won ? .3 : 0));
+        c.globalAlpha = .2; c.strokeStyle = '#ffc4de'; c.lineWidth = 1; c.setLineDash([2, 7]); heartPath(c, hx, hy, hs * (1 + beatK)); c.stroke(); c.setLineDash([]);
+        c.lineCap = 'round';
+        for (i = 0; i < N; i++) {
+          var goal = i < N - 1 ? (lit[i] && lit[i + 1]) : won;
+          seg[i] = goal ? Math.min(1, seg[i] + dt * 3.4) : Math.max(0, seg[i] - dt * 5);
+          c.strokeStyle = '#ff6fa8'; c.globalAlpha = .28; c.lineWidth = 9; arc(i, seg[i]);
+          c.strokeStyle = '#ffe3ef'; c.globalAlpha = .95; c.lineWidth = 2; arc(i, seg[i]);
+        }
+        if (won) { c.globalAlpha = Math.min(.5, won * .5); c.fillStyle = '#ff4d8d'; heartPath(c, hx, hy, hs * (1 + beatK)); c.fill(); }
+        for (i = 0; i < N; i++) {
+          var n = node(i), tw = .5 + .5 * Math.sin(t * 3 + i);
+          if (lit[i]) { spr(GOLD, n[0], n[1], 50 + tw * 8, .9); spr(WHITE, n[0], n[1], 24, 1); }
+          else spr(PINK, n[0], n[1], (i === typed.length ? 24 + tw * 14 : 15), i === typed.length ? .9 : .5);
+        }
+        fly = fly.filter(function (f) {
+          f.t += dt * 2.3;
+          var n = node(f.i), k = Math.min(1, f.t), e = k * k * (3 - 2 * k), bend = Math.sin(e * Math.PI) * (f.i % 2 ? 60 : -60);
+          var x = f.x + (n[0] - f.x) * e + bend, y = f.y + (n[1] - f.y) * e;
+          spr(WHITE, x, y, 34, 1); add(x, y, 24, rnd(6, 13), f.i % 2 ? PINK : GOLD, .5);
+          if (k < 1) return true;
+          lit[f.i] = 1; burst(n[0], n[1], 16, 150); return false;
+        });
+        parts = parts.filter(function (p) {
+          p.l -= dt; p.vy += p.g * dt; p.vx *= .985; p.vy *= .985; p.x += p.vx * dt; p.y += p.vy * dt;
+          spr(p.spr, p.x, p.y, p.s * (p.spr === HEART ? 1.6 : 1), p.l / p.m); return p.l > 0;
+        });
+
+        // Acierto: el corazón late, y se abre como una ventana hacia la página
+        if (won) {
+          won += dt;
+          if (!open && won > 1.9 && ($('loading') && $('loading').classList.contains('gone') || won > 9)) {
+            open = .001; others.forEach(function (e) { e.inert = false; }); gate.classList.add('opening'); burst(hx, hy, 90, 620); burst(hx, hy, 26, 480, HEART);
+          }
+          if (Math.random() < dt * 9) add(hx + rnd(-9, 9) * hs, hy + rnd(-6, 6) * hs, 90, rnd(14, 26), HEART, 1.4, -90);
+        }
+        if (open) {
+          open += dt / 1.7;
+          var k = Math.min(1, open), s = hs * (1 - k) + Math.hypot(W, H) / 4 * k * k * k;
+          c.globalCompositeOperation = 'destination-out'; c.globalAlpha = 1; c.fillStyle = '#000'; heartPath(c, hx, hy, s * Math.min(1, k * 6)); c.fill();
+          c.globalCompositeOperation = 'lighter';
+          c.strokeStyle = '#ff6fa8'; c.globalAlpha = .35 * (1 - k); c.lineWidth = 26; c.stroke();
+          c.strokeStyle = '#fff0f6'; c.globalAlpha = 1 - k; c.lineWidth = 4; c.stroke();
+          if (k >= 1) finish();
+        }
+      }
+      gate.addEventListener('pointermove', function (e) {
+        mx = e.clientX / W - .5; my = e.clientY / H - .5;
+        if (Math.random() < .5) add(e.clientX, e.clientY, 30, rnd(5, 11), [PINK, GOLD, WHITE][Math.random() * 3 | 0], .7, 30);
+      });
+      gate.addEventListener('pointerdown', function (e) { if (!e.target.closest('button')) burst(e.clientX, e.clientY, 14, 170); });
+      window.addEventListener('keydown', onKey);
+      window.addEventListener('resize', layout);
+      if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { if (!done) layout(); });
+      paint(); layout();
+      raf(draw);
+    })();
+  </script>
+  <!-- ===== CONTRASEÑA (fin) ===== -->
   <div id="loading"><div><span class="h">💖</span><div style="margin-top:14px">preparando nuestro universo…</div><div class="bar"><i></i></div></div></div>
   <canvas id="c"></canvas>
 
